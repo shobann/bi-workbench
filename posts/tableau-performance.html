@@ -34,8 +34,8 @@
   <div class="inner">
     <a class="lockup" href="/"><span class="mark">BI</span><span class="wordmark">The BI <b>Workbench</b></span></a>
     <nav class="site-nav">
+      <a href="/">Writing</a>
       <a href="/about">About</a>
-      <a href="/feed.xml">RSS</a>
       <a href="mailto:tulashobhan@gmail.com">Email</a>
     </nav>
   </div>
@@ -91,7 +91,7 @@
 <p>People tend to start where they can see something — deleting a chart, thinning a color palette, adding an index — and that is usually the wrong end. Work through this order instead. It goes from the most expensive and most common cause to the cheapest and rarest.</p>
 
       <section id="s1">
-        <h2><span class="num">01</span>First, measure. Don't guess.</h2>
+        <h2>First, measure. Don't guess.</h2>
         <p>In Tableau Desktop: <strong>Help &rarr; Settings and Performance &rarr; Start Performance Recording</strong>, then load the slow view. You get a timeline split into <em>Executing Query</em>, <em>Computing Calculations</em>, and <em>Rendering</em>.</p>
 
   <p>That split is the whole diagnosis:</p>
@@ -112,7 +112,7 @@
       </section>
 
       <section id="s2">
-        <h2><button class="tick" data-id="s2" aria-pressed="false" aria-label="Mark this check done: A live connection where an extract would do"></button><span class="num">02</span>A live connection where an extract would do</h2>
+        <h2><button class="tick" data-id="s2" aria-pressed="false" aria-label="Mark this check done: A live connection where an extract would do"></button>A live connection where an extract would do</h2>
         <p>Live means every filter change, every parameter toggle, every page load goes back to the source system and waits. Extracts move that cost once, at refresh.</p>
 
   <p>The question isn't "which is better" — it's whether anyone would be harmed by data that is one refresh old. In most operational reporting the answer is no, and the extract is several times faster for the person clicking.</p>
@@ -125,7 +125,7 @@
       </section>
 
       <section id="s3">
-        <h2><button class="tick" data-id="s3" aria-pressed="false" aria-label="Mark this check done: The custom SQL view is doing too much"></button><span class="num">03</span>The custom SQL view is doing too much</h2>
+        <h2><button class="tick" data-id="s3" aria-pressed="false" aria-label="Mark this check done: The custom SQL view is doing too much"></button>The custom SQL view is doing too much</h2>
         <p>This is the one I'd check first on any inherited workbook. A published data source built on a forty-line query with five joins, several <code>CASE</code> statements and a <code>DISTINCT</code> — executed fresh for every sheet that uses it.</p>
 
   <p>Things that help, roughly in order of payoff:</p>
@@ -140,7 +140,7 @@
       </section>
 
       <section id="s4">
-        <h2><button class="tick" data-id="s4" aria-pressed="false" aria-label="Mark this check done: Calculations running at the wrong level"></button><span class="num">04</span>Calculations running at the wrong level</h2>
+        <h2><button class="tick" data-id="s4" aria-pressed="false" aria-label="Mark this check done: Calculations running at the wrong level"></button>Calculations running at the wrong level</h2>
         <p>Row-level calculations evaluate for every row before aggregation. On a few hundred thousand rows that's fine; on tens of millions, a handful of them can dominate the timeline.</p>
 
   <p>Two habits that pay off:</p>
@@ -155,7 +155,7 @@
       </section>
 
       <section id="s5">
-        <h2><button class="tick" data-id="s5" aria-pressed="false" aria-label="Mark this check done: Too many marks"></button><span class="num">05</span>Too many marks</h2>
+        <h2><button class="tick" data-id="s5" aria-pressed="false" aria-label="Mark this check done: Too many marks"></button>Too many marks</h2>
         <p>Tableau draws marks. A scatter plot with 300,000 points is 300,000 things to draw, and it will feel slow on a good laptop and unusable on a shared one.</p>
 
   <p>Common offenders: a text table with tens of thousands of rows, a map with every individual record plotted, a line chart with a mark per transaction rather than per day.</p>
@@ -165,7 +165,7 @@
       </section>
 
       <section id="s6">
-        <h2><button class="tick" data-id="s6" aria-pressed="false" aria-label="Mark this check done: Filters that re-query everything"></button><span class="num">06</span>Filters that re-query everything</h2>
+        <h2><button class="tick" data-id="s6" aria-pressed="false" aria-label="Mark this check done: Filters that re-query everything"></button>Filters that re-query everything</h2>
         <p>Every quick filter that lists values runs its own query to populate. Ten of them on one dashboard is eleven queries before the reader has clicked anything.</p>
 
   <ul>
@@ -178,7 +178,7 @@
       </section>
 
       <section id="s7">
-        <h2><span class="num">07</span>The order matters more than the tricks</h2>
+        <h2>The order matters more than the tricks</h2>
         <p>Most slow workbooks I've been asked about were slow in the data layer, not in the visual layer — a live connection to a view that joined eight tables and returned columns nobody needed. Deleting a chart from that workbook changes nothing measurable.</p>
 
   <p>Record it, read the split, fix the biggest bar, record it again. The second recording is the part people skip, and it's the only thing that tells you whether the change you made was the change that helped.</p>

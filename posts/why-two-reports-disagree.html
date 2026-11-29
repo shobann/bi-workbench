@@ -34,8 +34,8 @@
   <div class="inner">
     <a class="lockup" href="/"><span class="mark">BI</span><span class="wordmark">The BI <b>Workbench</b></span></a>
     <nav class="site-nav">
+      <a href="/">Writing</a>
       <a href="/about">About</a>
-      <a href="/feed.xml">RSS</a>
       <a href="mailto:tulashobhan@gmail.com">Email</a>
     </nav>
   </div>
@@ -88,7 +88,7 @@
 <p>I've been on both sides of that question — defending a number, and being the person who quietly undermined one. What I've taken from it is that this is rarely a bug. A report doesn't produce a number. It produces a number plus a dozen decisions about what to include, most of them made by someone who has since moved to another team.</p>
 
       <section id="s1">
-        <h2><span class="num">01</span>Both numbers are usually right</h2>
+        <h2>Both numbers are usually right</h2>
         <p>Drop the assumption that one of them is broken. In the reconciliations I've worked through, both reports were computing exactly what they had been told to compute. They were answering slightly different questions, and both were labeled Revenue — October.</p>
 
   <p>That's not a software failure. It's a naming failure, and it's harder to fix, because nothing crashes and no one gets paged. Two definitions can both be correct for their own purpose. They just can't both be called the same name without someone eventually comparing them in a meeting.</p>
@@ -98,7 +98,7 @@
       </section>
 
       <section id="s2">
-        <h2><span class="num">02</span>Start with what each report claims, not with its query</h2>
+        <h2>Start with what each report claims, not with its query</h2>
         <p>Before opening a single line of SQL, write five things down for each report: the measure, the period, the grain, the population, and the as-of time. Five lines each, taken from the report and its metadata rather than from memory, in a document both report owners can see.</p>
 
   <ul>
@@ -116,7 +116,7 @@
       </section>
 
       <section id="s3">
-        <h2><span class="num">03</span>Count rows before you compare sums</h2>
+        <h2>Count rows before you compare sums</h2>
         <p>Sums tell you that something is different. Counts tell you where.</p>
 
   <p>Take one report and walk it backward — the sheet or visual, the query behind it, the view that query selects from, the tables under that view. At every layer, count rows with that report's own filters applied, and write the numbers side by side with the same counts from the other report. The first layer where the counts diverge is the layer where the definition forked. Everything above it is downstream noise.</p>
@@ -137,7 +137,7 @@
       </section>
 
       <section id="s4">
-        <h2><span class="num">04</span>The five places a definition usually forks</h2>
+        <h2>The five places a definition usually forks</h2>
         <p>Once you've done this a few times you stop expecting a novel cause. The same handful of decisions account for most disagreements I've chased:</p>
 
   <ul>
@@ -153,7 +153,7 @@
       </section>
 
       <section id="s5">
-        <h2><span class="num">05</span>Fix the definition, not the number</h2>
+        <h2>Fix the definition, not the number</h2>
         <p>The tempting repair is to adjust one report until it matches the other. That works for exactly one month. The next time the underlying data shifts, the two reports drift apart again, and now nobody remembers which one was patched to match what.</p>
 
   <p>Write the metric down once instead: a plain-English sentence, the grain, the inclusions and exclusions, the source of record, a named owner, and the date it was last confirmed. One page per metric that people actually use. I think a short document someone maintains beats a 600-column data dictionary nobody opens, because the dictionary documents columns while the argument is always about decisions.</p>
@@ -163,7 +163,7 @@
       </section>
 
       <section id="s6">
-        <h2><span class="num">06</span>The argument costs more than the error</h2>
+        <h2>The argument costs more than the error</h2>
         <p>A wrong number is expensive once. Two numbers that nobody trusts are expensive every month: analysts spend the morning reconciling, the director decides which report to believe based on who presented it, and the eventual fix gets deprioritized because the number was, in the end, sort of close.</p>
 
   <p>So I don't treat this as cleanup work. Tracing a definition back to where it forked is the point where the business's language and the warehouse's tables finally have to agree, and that's the most useful modeling work available. The finding is rarely that one report is broken. It's that a decision was made years ago, never written down, and is now nobody's.</p>

@@ -34,8 +34,8 @@
   <div class="inner">
     <a class="lockup" href="/"><span class="mark">BI</span><span class="wordmark">The BI <b>Workbench</b></span></a>
     <nav class="site-nav">
+      <a href="/">Writing</a>
       <a href="/about">About</a>
-      <a href="/feed.xml">RSS</a>
       <a href="mailto:tulashobhan@gmail.com">Email</a>
     </nav>
   </div>
@@ -90,7 +90,7 @@
   <p>So the first deliverable isn't a plan. It's an inventory.</p>
 
       <section id="s1">
-        <h2><span class="num">01</span>One row per workflow, and nothing you can't fill in</h2>
+        <h2>One row per workflow, and nothing you can't fill in</h2>
         <p>The temptation is a 60-column template. Nobody fills in 60 columns, and the blank ones get ignored at the exact moment you need them. Six fields, honestly completed, will carry a migration:</p>
 
   <ul>
@@ -107,7 +107,7 @@
       </section>
 
       <section id="s2">
-        <h2><span class="num">02</span>What "duplicate" actually means</h2>
+        <h2>What "duplicate" actually means</h2>
         <p>This is the judgment call that decides how much of the migration you avoid, and it's where most inventories go soft. Two workflows that read the same source and write the same target are not automatically the same workflow. They may run at different frequencies, apply different filters, or serve different consumers who will notice immediately if the definitions merge.</p>
 
   <p>The workable test is: <em>would one output, with the union of the logic, satisfy every current consumer?</em> If yes, retire both and build one. If the answer is "probably", it's a no until someone has spoken to the consumers.</p>
@@ -115,7 +115,7 @@
       </section>
 
       <section id="s3">
-        <h2><span class="num">03</span>Score complexity on what drives rebuild cost</h2>
+        <h2>Score complexity on what drives rebuild cost</h2>
         <p>Complexity scoring usually goes wrong by trying to be precise. A score of 73 out of 100 means nothing to the person funding the project, and nothing to the developer who has to hit a date.</p>
 
   <p>What works is a small set of bands, each tied to a real cause of effort:</p>
@@ -132,7 +132,7 @@
       </section>
 
       <section id="s4">
-        <h2><span class="num">04</span>Check usage against the schedule, not the other way round</h2>
+        <h2>Check usage against the schedule, not the other way round</h2>
         <p>Scheduler logs tell you a workflow ran. They don't tell you anyone read the output. A daily schedule writing to a table nobody queries looks identical to a critical pipeline.</p>
 
   <p>Pair every workflow's runtime with its downstream consumers, and ask the owners directly. "Does anyone use this?" gets a more honest answer in a ten-minute conversation than in a form, and it costs less than migrating something nobody wanted.</p>
@@ -140,7 +140,7 @@
       </section>
 
       <section id="s5">
-        <h2><span class="num">05</span>The four decisions</h2>
+        <h2>The four decisions</h2>
         <p>Every row ends in one of four outcomes, and the split between them is the actual value of the exercise:</p>
 
   <ol>
@@ -162,7 +162,7 @@
       </section>
 
       <section id="s6">
-        <h2><span class="num">06</span>The uncomfortable part</h2>
+        <h2>The uncomfortable part</h2>
         <p>The inventory will show that a meaningful share of the estate is not worth carrying. That's not a failure of the previous team — it's what any system looks like after a few years of people solving problems under time pressure.</p>
 
   <p>Saying so, with evidence, is the job. The migration plan that follows is smaller, cheaper and more honest than the one everyone imagined at the kickoff, and the people who have to maintain it afterwards will thank you for it.</p>
